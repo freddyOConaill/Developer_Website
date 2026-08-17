@@ -1,0 +1,83 @@
+---
+interface Props {
+  title: string;
+  summary: string;
+  stack: string[];
+  repoUrl?: string;
+  liveUrl?: string;
+}
+
+const { title, summary, stack, repoUrl, liveUrl } = Astro.props;
+---
+
+<div class="card">
+  <h3 class="mono">{title}</h3>
+  <p>{summary}</p>
+  <ul class="stack">
+    {stack.map((tech) => <li class="mono">{tech}</li>)}
+  </ul>
+  {
+    (repoUrl || liveUrl) && (
+      <p class="links">
+        {repoUrl && (
+          <a class="mono" href={repoUrl} target="_blank" rel="noopener noreferrer">
+            source
+          </a>
+        )}
+        {liveUrl && (
+          <a class="mono" href={liveUrl} target="_blank" rel="noopener noreferrer">
+            live
+          </a>
+        )}
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    background: var(--color-bg-raised);
+    color: var(--color-text);
+    transition: border-color 0.15s ease;
+  }
+
+  .card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .card h3 {
+    margin: 0 0 var(--space-2);
+    color: var(--color-accent);
+  }
+
+  .card p {
+    color: var(--color-text-dim);
+    margin: 0 0 var(--space-3);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.8rem;
+    color: var(--color-text-dim);
+  }
+
+  .stack li::before {
+    content: "#";
+    color: var(--color-accent);
+    margin-right: 2px;
+  }
+
+  .links {
+    display: flex;
+    gap: var(--space-3);
+    margin: var(--space-3) 0 0;
+  }
+</style>

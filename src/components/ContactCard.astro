@@ -1,0 +1,65 @@
+---
+import { contactIcons } from "../lib/contactIcons";
+
+interface Props {
+  icon: keyof typeof contactIcons;
+  label: string;
+  value: string;
+  href: string;
+}
+
+const { icon, label, value, href } = Astro.props;
+const mark = contactIcons[icon];
+---
+
+<a class="card" href={href} target="_blank" rel="noopener noreferrer">
+  <svg
+    class="icon"
+    style={`--mark-color: ${mark.color}`}
+    viewBox={mark.viewBox}
+    fill={mark.type === "fill" ? "currentColor" : "none"}
+    stroke={mark.type === "stroke" ? "currentColor" : undefined}
+    stroke-width={mark.type === "stroke" ? "1.5" : undefined}
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    set:html={mark.markup}
+  />
+  <span class="label mono">{label}</span>
+  <span class="value">{value}</span>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    background: var(--color-bg-raised);
+    color: var(--color-text);
+    transition: border-color 0.15s ease;
+  }
+
+  .card:hover {
+    border-color: var(--mark-color, var(--color-accent));
+    text-decoration: none;
+  }
+
+  .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--mark-color, var(--color-accent));
+  }
+
+  .label {
+    color: var(--color-text-dim);
+    font-size: 0.8rem;
+  }
+
+  .value {
+    word-break: break-word;
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import { skillIcons } from "../lib/skillIcons";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+const icon = skillIcons[label];
+---
+
+<span class="badge mono">
+  {
+    icon && (
+      <span class="marks">
+        {icon.marks.map((mark) => (
+          <svg
+            class="icon"
+            style={`--mark-color: ${mark.color}`}
+            viewBox={mark.viewBox}
+            fill={mark.type === "fill" ? "currentColor" : "none"}
+            stroke={mark.type === "stroke" ? "currentColor" : undefined}
+            stroke-width={mark.type === "stroke" ? "1.5" : undefined}
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            set:html={mark.markup}
+          />
+        ))}
+      </span>
+    )
+  }
+  {label}
+</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.8rem;
+    color: var(--color-text-dim);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .badge:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .marks {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+  }
+
+  .icon {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    color: var(--mark-color, var(--color-text-dim));
+  }
+</style>

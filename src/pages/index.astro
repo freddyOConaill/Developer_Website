@@ -1,0 +1,158 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SkillBadge from "../components/SkillBadge.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ContactCard from "../components/ContactCard.astro";
+
+const skillGroups = [
+  { category: "Languages", items: ["Java", "Python", "C/C++", "HTML", "CSS"] },
+  { category: "Cloud & DevOps", items: ["Azure", "Docker", "Git"] },
+  { category: "Libraries", items: ["JavaFX", "Pandas", "NumPy", "Matplotlib", "LangGraph"] },
+  { category: "Backend & APIs", items: ["OpenAI API", "Django"] },
+  { category: "Databases", items: ["PostgreSQL", "ChromaDB"] },
+];
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+
+const contactLinks = [
+  {
+    icon: "Mail" as const,
+    label: "email",
+    value: "freddyoconaill@gmail.com",
+    href: "mailto:freddyoconaill@gmail.com",
+  },
+  {
+    icon: "GitHub" as const,
+    label: "github",
+    value: "github.com/freddyOConaill",
+    href: "https://github.com/freddyOConaill",
+  },
+  {
+    icon: "LinkedIn" as const,
+    label: "linkedin",
+    value: "linkedin.com/in/freddy-o'conaill",
+    href: "https://www.linkedin.com/in/freddy-o%E2%80%99conaill-875808264/",
+  },
+];
+---
+
+<BaseLayout title="Freddy O'Conaill — Developer" description="Developer portfolio and projects.">
+  <div id="top"></div>
+
+  <section id="about" class="section intro">
+    <p class="mono prompt">whoami</p>
+    <h1>Freddy O'Conaill</h1>
+    <p class="lede">
+      Software developer. I build things for the web and write about it here.
+    </p>
+  </section>
+
+  <section id="skills" class="section">
+    <p class="mono prompt">ls ./skills</p>
+    <div class="skill-groups">
+      {
+        skillGroups.map((group) => (
+          <div class="skill-group">
+            <h3 class="mono skill-category">{group.category}</h3>
+            <div class="badges">
+              {group.items.map((skill) => (
+                <SkillBadge label={skill} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <p class="mono prompt">ls ./projects</p>
+    <div class="grid">
+      {
+        projects.map((project) => (
+          <ProjectCard
+            title={project.data.title}
+            summary={project.data.summary}
+            stack={project.data.stack}
+            repoUrl={project.data.repoUrl}
+            liveUrl={project.data.liveUrl}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <p class="mono prompt">contact --list</p>
+    <div class="contact-grid">
+      {
+        contactLinks.map((link) => (
+          <ContactCard icon={link.icon} label={link.label} value={link.value} href={link.href} />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  #about.section {
+    border-top: none;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin: var(--space-2) 0;
+  }
+
+  .lede {
+    color: var(--color-text-dim);
+    max-width: 40ch;
+  }
+
+  .skill-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .skill-category {
+    margin: 0 0 var(--space-2);
+    color: var(--color-text-dim);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  @media (max-width: 40rem) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
