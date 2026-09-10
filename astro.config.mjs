@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://example.com", // TODO: replace with your deployed domain
+  site: "https://freddyoconaill.github.io",
+  base: "/Developer_Website/",
   output: "static",
 });
