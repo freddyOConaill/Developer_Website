@@ -7,10 +7,47 @@ import ContactCard from "../components/ContactCard.astro";
 
 const skillGroups = [
   { category: "Languages", items: ["Java", "Python", "C/C++", "HTML", "CSS"] },
-  { category: "Cloud & DevOps", items: ["Azure", "Docker", "Git"] },
+  { category: "Cloud & DevOps", items: ["Azure", "Docker"] },
   { category: "Libraries", items: ["JavaFX", "Pandas", "NumPy", "Matplotlib", "LangGraph"] },
   { category: "Backend & APIs", items: ["OpenAI API", "Django"] },
   { category: "Databases", items: ["PostgreSQL", "ChromaDB"] },
+];
+
+const education = {
+  school: "University College Dublin",
+  degree: "B.Sc. Computer Science with Data Science and Artificial Intelligence",
+  dates: "Sep. 2023 – Sep. 2027",
+  location: "Dublin, Ireland",
+  bullets: [
+    "Awarded the Entrance Scholars Award for exceptional results",
+    "2:1 (Upper Second Class Honours) – approx. 3.3/4.0 GPA equivalent",
+    "Relevant Coursework: Data Structures and Algorithms, Object-Oriented Programming, Operating Systems, Computer Networking, Computer Architecture, Database Systems, Machine Learning with Python",
+  ],
+};
+
+const experience = [
+  {
+    company: "Accenture",
+    role: "Software / AI Engineer Intern",
+    dates: "Mar. 2026 – Present",
+    location: "Dublin, Ireland",
+    bullets: [
+      "Took ownership of a marketing automation tool, Dockerising the application and managing its deployment on Microsoft Azure to make it production-ready and reliably deployable.",
+      "Improved the tool's RAG pipeline by replacing an old model with PostgreSQL and pgvector for vector-based semantic retrieval, improving the relevance of context provided to downstream LLMs.",
+      "Collaborated with a senior engineer on a client SAP project, developing FastAPI-based automation to streamline and automate SAP query workflows.",
+    ],
+  },
+  {
+    company: "Laptop Lab",
+    role: "Hardware Repair Intern",
+    dates: "Jun. 2021 – Jul. 2021",
+    location: "Dublin, Ireland",
+    bullets: [
+      "Diagnosed and fixed hardware and software issues in computers and other electronic devices.",
+      "Troubleshot problems, replaced faulty components, and installed software in a real-world tech environment.",
+      "Developed customer service abilities while assisting customers with their repair needs.",
+    ],
+  },
 ];
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
@@ -44,8 +81,26 @@ const contactLinks = [
     <p class="mono prompt">whoami</p>
     <h1>Freddy O'Conaill</h1>
     <p class="lede">
-      Software developer. I build things for the web and write about it here.
+      Computer Science student at UCD (Data Science &amp; AI) and Software / AI
+      Engineer Intern at Accenture. I build full-stack apps, LLM tooling, and
+      infrastructure.
     </p>
+  </section>
+
+  <section id="education" class="section">
+    <p class="mono prompt">cat ./education</p>
+    <div class="entry">
+      <div class="entry-header">
+        <h3 class="mono entry-title">{education.school}</h3>
+        <span class="mono entry-dates">{education.dates}</span>
+      </div>
+      <p class="entry-subtitle">
+        {education.degree} · {education.location}
+      </p>
+      <ul class="entry-bullets">
+        {education.bullets.map((bullet) => <li>{bullet}</li>)}
+      </ul>
+    </div>
   </section>
 
   <section id="skills" class="section">
@@ -60,6 +115,28 @@ const contactLinks = [
                 <SkillBadge label={skill} />
               ))}
             </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="experience" class="section">
+    <p class="mono prompt">cat ./experience</p>
+    <div class="entries">
+      {
+        experience.map((job) => (
+          <div class="entry">
+            <div class="entry-header">
+              <h3 class="mono entry-title">{job.company}</h3>
+              <span class="mono entry-dates">{job.dates}</span>
+            </div>
+            <p class="entry-subtitle">
+              {job.role} · {job.location}
+            </p>
+            <ul class="entry-bullets">
+              {job.bullets.map((bullet) => <li>{bullet}</li>)}
+            </ul>
           </div>
         ))
       }
@@ -120,6 +197,50 @@ const contactLinks = [
     flex-direction: column;
     gap: var(--space-4);
     margin-top: var(--space-3);
+  }
+
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin-top: var(--space-3);
+  }
+
+  .entry {
+    margin-top: var(--space-3);
+  }
+
+  .entry-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .entry-title {
+    margin: 0;
+    color: var(--color-accent);
+  }
+
+  .entry-dates {
+    color: var(--color-text-dim);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .entry-subtitle {
+    margin: var(--space-1) 0 var(--space-2);
+    color: var(--color-text-dim);
+  }
+
+  .entry-bullets {
+    margin: 0;
+    padding-left: 1.2em;
+    color: var(--color-text-dim);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
   }
 
   .skill-category {
