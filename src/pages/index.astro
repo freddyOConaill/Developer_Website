@@ -4,6 +4,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SkillBadge from "../components/SkillBadge.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ContactCard from "../components/ContactCard.astro";
+import { companyIcons } from "../lib/companyIcons";
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
 const skillGroups = [
   { category: "Languages", items: ["Java", "Python", "C/C++", "HTML", "CSS"] },
@@ -79,31 +88,52 @@ const contactLinks = [
 
   <section id="about" class="section intro">
     <p class="mono prompt">whoami</p>
-    <h1>Freddy O'Conaill</h1>
-    <p class="lede">
-      Computer Science student at UCD (Data Science &amp; AI) and Software / AI
-      Engineer Intern at Accenture. I build full-stack apps, LLM tooling, and
-      infrastructure.
-    </p>
-  </section>
-
-  <section id="education" class="section">
-    <p class="mono prompt">cat ./education</p>
-    <div class="entry">
-      <div class="entry-header">
-        <h3 class="mono entry-title">{education.school}</h3>
-        <span class="mono entry-dates">{education.dates}</span>
+    <div class="about-layout">
+      <img
+        class="profile-photo"
+        src={`${import.meta.env.BASE_URL}images/profile.jpg`}
+        alt="Portrait of Freddy O'Conaill"
+        width="500"
+        height="521"
+      />
+      <div>
+        <h1>Freddy O'Conaill</h1>
+        <p class="lede">
+          Computer Science student at UCD (Data Science &amp; AI) and Software / AI
+          Engineer Intern at Accenture. I build full-stack apps, LLM tooling, and
+          infrastructure.
+        </p>
       </div>
-      <p class="entry-subtitle">
-        {education.degree} · {education.location}
-      </p>
-      <ul class="entry-bullets">
-        {education.bullets.map((bullet) => <li>{bullet}</li>)}
-      </ul>
     </div>
   </section>
 
-  <section id="skills" class="section">
+  <section id="education" class="section reveal">
+    <p class="mono prompt">cat ./education</p>
+    <div class="edu-card">
+      <img
+        class="edu-banner"
+        src={`${import.meta.env.BASE_URL}images/ucd-campus.jpg`}
+        alt="University College Dublin campus at night"
+        width="1600"
+        height="500"
+        loading="lazy"
+      />
+      <div class="edu-body">
+        <div class="entry-header">
+          <h3 class="mono entry-title">{education.school}</h3>
+          <span class="mono entry-dates">{education.dates}</span>
+        </div>
+        <p class="entry-subtitle">
+          {education.degree} · {education.location}
+        </p>
+        <ul class="entry-bullets">
+          {education.bullets.map((bullet) => <li>{bullet}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section reveal">
     <p class="mono prompt">ls ./skills</p>
     <div class="skill-groups">
       {
@@ -121,14 +151,29 @@ const contactLinks = [
     </div>
   </section>
 
-  <section id="experience" class="section">
+  <section id="experience" class="section reveal">
     <p class="mono prompt">cat ./experience</p>
     <div class="entries">
       {
         experience.map((job) => (
           <div class="entry">
             <div class="entry-header">
-              <h3 class="mono entry-title">{job.company}</h3>
+              <div class="entry-title-group">
+                {companyIcons[job.company] ? (
+                  <span class="company-mark">
+                    <svg
+                      viewBox={companyIcons[job.company].viewBox}
+                      fill="currentColor"
+                      style={`color: ${companyIcons[job.company].color}`}
+                      aria-hidden="true"
+                      set:html={companyIcons[job.company].markup}
+                    />
+                  </span>
+                ) : (
+                  <span class="company-mark company-mark-fallback mono">{initials(job.company)}</span>
+                )}
+                <h3 class="mono entry-title">{job.company}</h3>
+              </div>
               <span class="mono entry-dates">{job.dates}</span>
             </div>
             <p class="entry-subtitle">
@@ -143,7 +188,7 @@ const contactLinks = [
     </div>
   </section>
 
-  <section id="projects" class="section">
+  <section id="projects" class="section reveal">
     <p class="mono prompt">ls ./projects</p>
     <div class="grid">
       {
@@ -160,7 +205,7 @@ const contactLinks = [
     </div>
   </section>
 
-  <section id="contact" class="section">
+  <section id="contact" class="section reveal">
     <p class="mono prompt">contact --list</p>
     <div class="contact-grid">
       {
@@ -182,6 +227,29 @@ const contactLinks = [
     border-top: none;
   }
 
+  .edu-card {
+    margin-top: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--color-bg-raised);
+    transition: border-color 0.15s ease;
+  }
+
+  .edu-card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .edu-banner {
+    width: 100%;
+    height: 12rem;
+    object-fit: cover;
+  }
+
+  .edu-body {
+    padding: var(--space-4);
+  }
+
   h1 {
     font-size: 2.5rem;
     margin: var(--space-2) 0;
@@ -190,6 +258,29 @@ const contactLinks = [
   .lede {
     color: var(--color-text-dim);
     max-width: 40ch;
+  }
+
+  .about-layout {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    margin-top: var(--space-3);
+  }
+
+  .profile-photo {
+    width: 14rem;
+    height: 14rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 30rem) {
+    .about-layout {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   .skill-groups {
@@ -218,9 +309,37 @@ const contactLinks = [
     gap: var(--space-2);
   }
 
+  .entry-title-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
   .entry-title {
     margin: 0;
     color: var(--color-accent);
+  }
+
+  .company-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+  }
+
+  .company-mark svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .company-mark-fallback {
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-raised);
+    color: var(--color-text-dim);
+    font-size: 0.6rem;
   }
 
   .entry-dates {
@@ -276,4 +395,39 @@ const contactLinks = [
       grid-template-columns: 1fr;
     }
   }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
 </style>
+
+<script>
+  const revealEls = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.15 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+</script>
